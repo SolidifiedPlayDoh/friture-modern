@@ -2,14 +2,13 @@ import QtQuick 2.9
 import QtQuick.Controls 2.15
 import QtQuick.Window 2.2
 import QtQuick.Layouts 1.15
+import QtQuick.Controls.Material 2.12
 import Friture 1.0
 
 RowLayout {
     id: controlRow
 
     required property PlaybackControlViewModel viewModel
-
-    SystemPalette { id: systemPalette; colorGroup: SystemPalette.Active }
 
     Button {
         id: record
@@ -49,7 +48,7 @@ RowLayout {
     Text {
         id: startTime
         text: controlRow.viewModel.recording_start_time.toFixed(1)
-        color: systemPalette.text
+        color: Material.foreground
         // fixed width so the slider position doesn't change with this value
         Layout.preferredWidth: fontMetrics.boundingRect("-000.0").width
         horizontalAlignment: Text.AlignRight
@@ -74,7 +73,7 @@ RowLayout {
     Text {
         id: selectedTime
         text: controlRow.viewModel.position.toFixed(1)
-        color: systemPalette.text
+        color: Material.foreground
         // fixed width so the slider position doesn't change with this value
         Layout.preferredWidth: fontMetrics.boundingRect("-000.0").width
         horizontalAlignment: Text.AlignLeft

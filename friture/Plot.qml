@@ -2,14 +2,14 @@ import QtQuick 2.15
 import QtQuick.Window 2.2
 import QtQuick.Layouts 1.15
 import QtQuick.Shapes 1.15
+import QtQuick.Controls.Material 2.12
 import Friture 1.0
 
 Rectangle {
     id: plot
     anchors.fill: parent
 
-    SystemPalette { id: systemPalette; colorGroup: SystemPalette.Active }
-    color: systemPalette.window
+    color: Material.background
 
     required property ScopeData scopedata
     default property alias content: plotItemPlaceholder.children
@@ -43,7 +43,7 @@ Rectangle {
                 transformOrigin: Item.Center
                 rotation: -90
                 anchors.centerIn: parent
-                color: systemPalette.windowText
+                color: Material.foreground
             }
         }
 
@@ -116,7 +116,7 @@ Rectangle {
                 transformOrigin: Item.Center
                 rotation: 90
                 anchors.centerIn: parent
-                color: systemPalette.windowText
+                color: Material.foreground
             }
         }
 
@@ -135,7 +135,7 @@ Rectangle {
             text: scopedata.horizontal_axis.name
             horizontalAlignment: Text.AlignHCenter
             Layout.fillWidth: true
-            color: systemPalette.windowText
+            color: Material.foreground
         }
     }
 }

@@ -2,6 +2,7 @@ import QtQuick 2.15
 import QtQuick.Window 2.2
 import QtQuick.Layouts 1.15
 import QtQuick.Shapes 1.15
+import QtQuick.Controls.Material 2.12
 import Friture 1.0
 import "plotItemColors.js" as PlotItemColors
 
@@ -41,8 +42,9 @@ Item {
 
         anchors.right: parent.right
 
-        SystemPalette { id: systemPalette; colorGroup: SystemPalette.Active }
-        color: systemPalette.window
+
+        radius: 8
+        color: Material.background
 
         ColumnLayout {
             id: pitchCol
@@ -63,7 +65,7 @@ Item {
                 rightPadding: 6
                 horizontalAlignment: Text.AlignRight
                 Layout.alignment: Qt.AlignTop | Qt.AlignRight
-                color: systemPalette.windowText
+                color: Material.foreground
             }
 
             Text {
@@ -76,7 +78,7 @@ Item {
                 horizontalAlignment: Text.AlignRight
                 Layout.preferredWidth: fontMetrics.boundingRect("000.0").width
                 Layout.alignment: Qt.AlignTop | Qt.AlignRight
-                color: systemPalette.windowText
+                color: Material.foreground
             }
 
             Text {
@@ -86,7 +88,7 @@ Item {
                 rightPadding: 6
                 horizontalAlignment: Text.AlignRight
                 Layout.alignment: Qt.AlignTop | Qt.AlignRight
-                color: systemPalette.windowText
+                color: Material.foreground
             }
         }
     }

@@ -1,11 +1,9 @@
 import QtQuick 2.15
 import QtQuick.Shapes 1.15
-import Friture 1.0
+import QtQuick.Controls.Material 2.12
 
 Item {
     id: frequencyTracker
-
-    SystemPalette { id: systemPalette; colorGroup: SystemPalette.Active }
 
     required property string fmaxValue
     required property string fmaxLogicalValue
@@ -26,12 +24,12 @@ Item {
             id: background
             width: frequencyTrackerText.contentWidth
             height: frequencyTrackerText.contentHeight
-            color: systemPalette.base
+            color: Qt.darker(Material.background, 1.12)
 
             Text {
                 id: frequencyTrackerText
                 text: frequencyTracker.fmaxValue
-                color: systemPalette.windowText
+                color: Material.foreground
             }
         }
 
@@ -41,7 +39,7 @@ Item {
 
             ShapePath {
                 strokeWidth: 0
-                fillColor: systemPalette.base
+                fillColor: Qt.darker(Material.background, 1.12)
 
                 // draw a small downward-pointing triangle to indicate the frequency
                 PathMove { x: background.width / 2 - outline.triangleSize; y: 0 }
@@ -52,8 +50,8 @@ Item {
             ShapePath {
                 id: outline
                 strokeWidth: 1
-                strokeColor: systemPalette.windowText
-                fillColor: systemPalette.base
+                strokeColor: Material.foreground
+                fillColor: Qt.darker(Material.background, 1.12)
 
                 property int triangleSize: 4
 

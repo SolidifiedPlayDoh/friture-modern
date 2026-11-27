@@ -1,12 +1,16 @@
 import QtQuick 2.9
 import QtQuick.Window 2.2
 import QtQuick.Layouts 1.15
+import QtQuick.Controls.Material 2.12
 import Friture 1.0
 
 Rectangle {
     id: levels
-    SystemPalette { id: systemPalette; colorGroup: SystemPalette.Active }
-    color: systemPalette.window
+
+    radius: 10
+    color: Material.background
+    border.width: 1
+    border.color: Qt.rgba(Material.foreground.r, Material.foreground.g, Material.foreground.b, 0.10)
 
     required property LevelViewModel level_view_model
     required property string fixedFont
@@ -26,9 +30,10 @@ Rectangle {
 
     ColumnLayout {
         id: levelColumnLayout
-        spacing: 6
+        spacing: 8
 
         anchors.fill: parent
+        anchors.margins: 10
 
         Text {
             id: peakValues
@@ -40,7 +45,7 @@ Rectangle {
             verticalAlignment: Text.AlignBottom
             horizontalAlignment: Text.AlignRight
             Layout.alignment: Qt.AlignBottom | Qt.AlignRight
-            color: systemPalette.windowText
+            color: Material.foreground
         }
 
         Text {
@@ -50,7 +55,7 @@ Rectangle {
             verticalAlignment: Text.AlignTop
             horizontalAlignment: Text.AlignRight
             Layout.alignment: Qt.AlignVCenter | Qt.AlignRight
-            color: systemPalette.windowText
+            color: Material.foreground
         }
 
         Text {
@@ -63,7 +68,7 @@ Rectangle {
             verticalAlignment: Text.AlignBottom
             horizontalAlignment: Text.AlignRight
             Layout.alignment: Qt.AlignVCenter | Qt.AlignRight
-            color: systemPalette.windowText
+            color: Material.foreground
         }
 
         Text {
@@ -73,7 +78,7 @@ Rectangle {
             verticalAlignment: Text.AlignTop
             horizontalAlignment: Text.AlignRight
             Layout.alignment: Qt.AlignVCenter | Qt.AlignRight
-            color: systemPalette.windowText
+            color: Material.foreground
         }
 
         LevelsMeter {

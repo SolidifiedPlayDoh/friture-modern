@@ -1,5 +1,6 @@
 import QtQuick 2.15
 import QtQuick.Controls 2.15
+import QtQuick.Controls.Material 2.12
 import Friture 1.0
 
 Column {
@@ -8,14 +9,12 @@ Column {
 
     spacing: 8
 
-    SystemPalette { id: systemPalette; colorGroup: SystemPalette.Active }
-
     Row {
         spacing: 8
 
         Text {
             text: "Start frequency:"
-            color: systemPalette.text
+            color: Material.foreground
             anchors.verticalCenter: parent.verticalCenter
         }
 
@@ -30,7 +29,7 @@ Column {
 
         Text {
             text: "Stop frequency:"
-            color: systemPalette.text
+            color: Material.foreground
             anchors.verticalCenter: parent.verticalCenter
         }
 
@@ -45,7 +44,7 @@ Column {
 
         Text {
             text: "Period:"
-            color: systemPalette.text
+            color: Material.foreground
             anchors.verticalCenter: parent.verticalCenter
         }
         DecimalSpinBox {   

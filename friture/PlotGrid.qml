@@ -1,15 +1,15 @@
 import QtQuick 2.15
 import QtQuick.Layouts 1.15
 import QtQuick.Shapes 1.15
+import QtQuick.Controls.Material 2.12
 import Friture 1.0
 
 Item {
     id: plotGrid
 
-    SystemPalette { id: systemPalette; colorGroup: SystemPalette.Active }
-
     property double lineWidth: 1
-    property color lineColor: systemPalette.button
+    property color lineColor: Qt.rgba(Material.foreground.r, Material.foreground.g, Material.foreground.b, 0.18)
+
 
     required property ScaleDivision vertical_scale_division
     property bool show_minor_vertical: false

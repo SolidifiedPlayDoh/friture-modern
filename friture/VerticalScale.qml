@@ -2,14 +2,14 @@ import QtQuick 2.15
 import QtQuick.Window 2.2
 import QtQuick.Layouts 1.15
 import QtQuick.Shapes 1.15
+import QtQuick.Controls.Material 2.12
 import Friture 1.0
 
 Item {
     id: yscaleColumn
 
-    SystemPalette { id: systemPalette; colorGroup: SystemPalette.Active }
-
     required property ScaleDivision scale_division
+
 
     readonly property int majorTickLength: 8
     readonly property int minorTickLength: 4
@@ -40,7 +40,7 @@ Item {
 
         ShapePath {
             strokeWidth: 1
-            strokeColor: systemPalette.windowText
+            strokeColor: Material.foreground
             fillColor: "transparent"
 
             PathMove { x: 0; y: 0 }
@@ -63,7 +63,7 @@ Item {
 
                 ShapePath {
                     strokeWidth: 1
-                    strokeColor: systemPalette.windowText
+                    strokeColor: Material.foreground
                     fillColor: "transparent"
 
                     PathMove { x: 0; y: 0 }
@@ -91,7 +91,7 @@ Item {
                     anchors.right: parent.right
                     verticalAlignment: Text.AlignVCenter
                     horizontalAlignment: Text.AlignRight
-                    color: systemPalette.windowText
+                    color: Material.foreground
                 }
             }
         }
@@ -110,7 +110,7 @@ Item {
 
                 ShapePath {
                     strokeWidth: 1
-                    strokeColor: systemPalette.windowText
+                    strokeColor: Material.foreground
                     fillColor: "transparent"
 
                     PathMove { x: 0; y: 0 }

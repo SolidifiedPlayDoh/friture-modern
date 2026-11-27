@@ -1,10 +1,10 @@
 import QtQuick 2.15
 import QtQuick.Shapes 1.15
+import QtQuick.Controls.Material 2.12
 import Friture 1.0
 import "plotItemColors.js" as PlotItemColors
 
 Item {
-    SystemPalette { id: systemPalette; colorGroup: SystemPalette.Active }
 
     required property ScopeData scopedata
 
@@ -33,7 +33,7 @@ Item {
                 Text {
                     id: curve1legend
                     text: modelData.name
-                    color: systemPalette.windowText
+                    color: Material.foreground
                 }
             }
         }

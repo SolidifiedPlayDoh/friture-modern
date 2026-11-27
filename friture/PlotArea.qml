@@ -1,12 +1,11 @@
 import QtQuick 2.15
 import QtQuick.Layouts 1.15
 import QtQuick.Shapes 1.15
+import QtQuick.Controls.Material 2.12
 import Friture 1.0
 
 Item {
     id: scopePlotArea
-
-    SystemPalette { id: systemPalette; colorGroup: SystemPalette.Active }
 
     required property Axis vertical_axis
     required property Axis horizontal_axis
@@ -34,7 +33,7 @@ Item {
     Rectangle {
         id: plotBorder
         anchors.fill: parent
-        border.color: systemPalette.mid
+        border.color: Qt.rgba(Material.foreground.r, Material.foreground.g, Material.foreground.b, 0.22)
         border.width: 1
         color: "transparent"
     }
@@ -57,7 +56,7 @@ Item {
             y: Math.max(crosshair.posY - mouseText.contentHeight - 4, 0)
             implicitWidth: mouseText.contentWidth
             implicitHeight: mouseText.contentHeight
-            color: systemPalette.base
+            color: Qt.darker(Material.background, 1.18)
 
             Text {
                 id: mouseText
@@ -66,14 +65,14 @@ Item {
                 property double dataY: scopePlotArea.vertical_axis.coordinate_transform.toPlot(1. - crosshair.relativePosY)
 
                 text: scopePlotArea.horizontal_axis.formatTracker(dataX)  + ", " + scopePlotArea.vertical_axis.formatTracker(dataY)
-                color: systemPalette.windowText
+                color: Material.foreground
             }
         }
 
         Shape {
             ShapePath {
                 strokeWidth: 1
-                strokeColor: systemPalette.windowText
+                strokeColor: Material.foreground
                 fillColor: "transparent"
                 PathMove { x: crosshair.posX; y: 0 }
                 PathLine { x: crosshair.posX; y: scopePlotArea.height }

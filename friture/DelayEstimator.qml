@@ -1,13 +1,14 @@
 import QtQuick 2.15
 import QtQuick.Controls 2.15
+import QtQuick.Controls.Material 2.12
 
 Rectangle {
     id: root
     required property var viewModel
     required property string fixedFont
 
-    SystemPalette { id: systemPalette; colorGroup: SystemPalette.Active }
-    color: systemPalette.window
+
+    color: Material.background
     anchors.fill: parent
 
     Column {
@@ -20,44 +21,44 @@ Rectangle {
             Label {
                 text: qsTr("Delay:")
                 font.pointSize: 14
-                color: systemPalette.windowText
+                color: Material.foreground
             }
             Label {
                 text: viewModel.delay
                 font.pointSize: 14
                 font.bold: true
-                color: systemPalette.windowText
+                color: Material.foreground
             }
         }
         Row {
             spacing: 8
             Label {
                 text: qsTr("Confidence:")
-                color: systemPalette.windowText
+                color: Material.foreground
             }
             Label {
                 id: correlationLabel
                 text: viewModel.correlation
-                color: systemPalette.windowText
+                color: Material.foreground
             }
         }
         Row {
             spacing: 8
             Label {
                 text: qsTr("Polarity:")
-                color: systemPalette.windowText
+                color: Material.foreground
             }
             Label {
                 text: viewModel.polarity
                 font.pointSize: 14
                 font.bold: true
-                color: systemPalette.windowText
+                color: Material.foreground
             }
         }
         Label {
             text: viewModel.channel_info
             wrapMode: Text.WordWrap
-            color: systemPalette.windowText
+            color: Material.foreground
         }
     }
 }

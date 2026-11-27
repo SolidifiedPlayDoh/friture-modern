@@ -2,6 +2,7 @@ import QtQuick 2.15
 import QtQuick.Window 2.2
 import QtQuick.Layouts 1.15
 import QtQuick.Shapes 1.15
+import QtQuick.Controls.Material 2.12
 import Friture 1.0
 
 Plot {
@@ -27,8 +28,6 @@ Plot {
             id: fontMetrics
         }
 
-        SystemPalette { id: systemPalette; colorGroup: SystemPalette.Active }
-    
         Repeater {
             model: scopedata.barLabels
 
@@ -47,7 +46,7 @@ Plot {
                     rotation: 270
                     transformOrigin: Item.Center
                     anchors.centerIn: parent
-                    color: modelData.y * parent.parent.height + 4 > parent.parent.height - barLabel.width - 4 ? systemPalette.windowText : systemPalette.base
+                    color: modelData.y * parent.parent.height + 4 > parent.parent.height - barLabel.width - 4 ? Material.foreground : Qt.darker(Material.background, 1.22)
                 }
             }               
         }

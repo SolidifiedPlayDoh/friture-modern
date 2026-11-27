@@ -29,7 +29,7 @@ import logging.handlers
 from PyQt5 import QtCore
 # specifically import from PyQt5.QtGui and QWidgets for startup time improvement :
 from PyQt5.QtWidgets import QMainWindow, QApplication, QSplashScreen, QWidget
-from PyQt5.QtGui import QPixmap, QFontDatabase
+from PyQt5.QtGui import QPixmap, QFontDatabase, QSurfaceFormat
 from PyQt5.QtQml import QQmlEngine, qmlRegisterSingletonType, qmlRegisterType
 from PyQt5.QtCore import QObject
 from PyQt5.QtQuick import QQuickView
@@ -74,9 +74,10 @@ from friture.generators.pink import Pink_Generator_Settings_View_Model
 from friture.generators.sweep import Sweep_Generator_Settings_View_Model
 from friture.generators.burst import Burst_Generator_Settings_View_Model
 
-# the display timer could be made faster when the processing
-# power allows it, firing down to every 10 ms
-SMOOTH_DISPLAY_TIMER_PERIOD_MS = 10
+# Fast display pacing (~120 Hz). Qt rounds timer intervals to whole ms; 8 ms is
+# the closest period to 120 fps. Use PreciseTimer for better resolution where the
+# platform supports it (see Friture.__init__).
+SMOOTH_DISPLAY_TIMER_PERIOD_MS = max(1, int(round(1000.0 / 120)))
 
 # the slow timer is used for text refresh
 # Text has to be refreshed slowly in order to be readable.
@@ -149,6 +150,7 @@ class Friture(QMainWindow, ):
 
         # this timer is used to update widgets that just need to display as fast as they can
         self.display_timer = QtCore.QTimer()
+        self.display_timer.setTimerType(QtCore.Qt.PreciseTimer)
         self.display_timer.setInterval(SMOOTH_DISPLAY_TIMER_PERIOD_MS)  # constant timing
 
         # slow timer
@@ -448,6 +450,15 @@ def main():
 
     logger.info("QML path: %s", qml_url(""))
 
+    # Prefer a default GL format suited to high-frequency scene graph redraws:
+    # swap interval 0 reduces vsync coupling so the UI can follow ~120 Hz timer ticks on
+    # capable GPUs/displays (may introduce tearing on some setups).
+    surface_fmt = QSurfaceFormat.defaultFormat()
+    surface_fmt.setRenderableType(QSurfaceFormat.OpenGL)
+    surface_fmt.setSwapBehavior(QSurfaceFormat.DoubleBuffer)
+    surface_fmt.setSwapInterval(0)
+    QSurfaceFormat.setDefaultFormat(surface_fmt)
+
     if platform.system() == "Windows":
         logger.info("Applying Windows-specific setup")
 
@@ -477,11 +488,10 @@ def main():
         if "PIPEWIRE_ALSA" not in os.environ:
             os.environ['PIPEWIRE_ALSA'] = '{ application.name = "Friture" }'
 
-    # Set the style for Qt Quick Controls
-    # We choose the Fusion style as it is a desktop-oriented style
-    # It uses the standard system palettes to provide colors that match the desktop environment.
+    # Qt Quick Controls: Material reads well on modern desktops and ties into the dark
+    # palette set on the QML root (FritureMainWindow.qml).
     if "QT_QUICK_CONTROLS_STYLE" not in os.environ:
-        os.environ["QT_QUICK_CONTROLS_STYLE"] = "Fusion"
+        os.environ["QT_QUICK_CONTROLS_STYLE"] = "Material"
 
     # Splash screen
     if not program_arguments.no_splash:

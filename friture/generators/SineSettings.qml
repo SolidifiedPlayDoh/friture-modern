@@ -1,5 +1,6 @@
 import QtQuick 2.15
 import QtQuick.Controls 2.15
+import QtQuick.Controls.Material 2.12
 import Friture 1.0
 
 Row {
@@ -7,11 +8,9 @@ Row {
     spacing: 8
     required property Sine_Generator_Settings_View_Model viewModel
 
-    SystemPalette { id: systemPalette; colorGroup: SystemPalette.Active }
-
     Text {
         text: "Frequency:"
-        color: systemPalette.text
+        color: Material.foreground
         anchors.verticalCenter: parent.verticalCenter
     }
 
